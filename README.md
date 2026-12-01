@@ -4,7 +4,7 @@ A modular, layered REST API built with **Node.js**, **TypeScript (strict mode)**
 
 ## Live Deployment & Interview Video
 
-- **Live API URL:** ``
+- **Live API URL:** `https://b8-a2-event-hive.vercel.app/`
 - **Technical Interview Video:** ``
 
 ## Tech Stack
