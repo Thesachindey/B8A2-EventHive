@@ -1,16 +1,25 @@
 import app from "./app";
+import config from "./config";
+import { pool } from "./config/db";
+import { initDatabase } from "./config/initDb";
 
-const port = 5000;
-
-const server = async () => {
+const startServer = async () => {
   try {
+    const time = await pool.query("SELECT NOW()");
+    console.log("Database connected successfully on:", time.rows[0].now);
 
-    app.listen(port, () => {
-      console.log(`Example app listening on port ${port}`);
+    await initDatabase();
+
+    app.listen(config.port, () => {
+      console.log(`Server Listening on PORT: ${config.port}`);
     });
-  } catch (err) {
-    console.error(err);
+  } catch (error) {
+    console.error("Failed to connect server", error);
   }
 };
 
-server();
+if (!process.env.VERCEL) {
+  startServer();
+}
+
+export default app;
